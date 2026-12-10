@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>为什么我更愿意写静态网站 · 林知远</title>
+  <meta name="description" content="静态站点在性能、成本、可维护性和寿命上的优势，以及什么时候它并不合适。">
+  <meta name="theme-color" content="#2f5d50">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="为什么我更愿意写静态网站">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">林<span>知远</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="../">首页</a>
+        <a href="../pages/work.html">作品</a>
+        <a href="../pages/blog.html">文章</a>
+        <a href="../pages/about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <article>
+        <header class="post-header">
+          <p class="eyebrow">观点</p>
+          <h1>为什么我更愿意写静态网站</h1>
+          <div class="post-meta">
+            <time datetime="2026-11-21">2026-11-21</time>
+            <span>约 4 分钟</span>
+            <span class="tag">架构</span>
+            <span class="tag">性能</span>
+          </div>
+        </header>
+
+        <div class="post-body">
+          <p>
+            做了几年需要登录、需要实时、需要权限的中后台之后，我对静态站点的偏爱反而更强了。
+            不是因为简单，而是因为它把复杂度放在了正确的位置。
+          </p>
+
+          <h2>一、成本从「持续」变成「一次性」</h2>
+          <p>
+            动态站点真正的开销不在写代码，而在它活着的时候：依赖要升级、运行时要有安全补丁、
+            数据库要备份、证书要续。静态站的文件放上去之后基本不再变化，
+            没有进程可以被攻击，也就没有凌晨三点的告警。
+          </p>
+
+          <h2>二、性能上限高得离谱</h2>
+          <p>
+            一个 HTML 文件加一个 CSS 文件，在 CDN 边缘节点上可以直接命中缓存，
+            首字节通常在 30 毫秒以内。同样的内容用服务端渲染，
+            你得处理数据库连接池、冷启动、缓存失效——每一个都是性能的不可控项。
+          </p>
+          <p>
+            这个站点的全部资源加起来不到 30 KB，没有一条第三方请求。
+            在网络条件糟糕的地方，这个差别是能不能打开的问题，不是体验好不好的问题。
+          </p>
+
+          <h2>三、寿命长</h2>
+          <p>
+            我 2015 年写的一个静态页面，今天还能正常打开。
+            同期用某个框架写的几个项目，要么装不上依赖，要么构建脚本已经跑不通了。
+            静态文件是少数不需要维护就能继续工作的东西，这一点对个人项目尤其重要——
+            你不会永远有时间给它做迁移。
+          </p>
+
+          <h2>什么时候静态不合适</h2>
+          <ul>
+            <li>内容需要按用户身份变化，或者有强实时性（协作、聊天、通知）</li>
+            <li>需要写入：用户上传、评论、下单。这时候要么上后端，要么用第三方 BaaS</li>
+            <li>内容量大到人工维护不现实——几千篇文章就该上生成器了</li>
+            <li>需要 A/B 实验、动态定价这类必须在请求时决策的东西</li>
+          </ul>
+          <p>
+            值得注意的是，「用静态站」和「用静态生成器」是两件事。
+            内容多了之后，Astro、Hugo、Eleventy 这类工具仍然产出静态文件，
+            只是把重复劳动交给构建步骤。它们不改变部署模型，只是让维护变便宜。
+          </p>
+
+          <h2>关于「动态」的一个误解</h2>
+          <p>
+            很多需求其实不需要服务端。搜索可以用客户端索引，
+            评论可以接第三方，访问统计交给 CDN 的日志。
+            真正需要自己写后端的场景，比想象中少得多。
+          </p>
+          <blockquote>
+            <p>先把不需要服务端的那部分做完，剩下的需求往往会自己消失。</p>
+          </blockquote>
+
+          <p>
+            所以我的默认选择是：静态优先，遇到明确的需求再加动态能力。
+            这个顺序反过来做，通常要花十倍力气才能回到同样的简洁。
+          </p>
+        </div>
+
+        <footer class="post-footer">
+          <a href="../pages/blog.html">← 返回文章列表</a>
+          <a href="hello-world.html">上一篇：这个网站是怎么搭起来的 →</a>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> 林知远 · 保留所有权利</span>
+      <nav aria-label="页脚导航">
+        <a href="mailto:hi@example.com">邮箱</a>
+        <a href="https://github.com" rel="noopener">GitHub</a>
+        <a href="../pages/about.html">关于</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

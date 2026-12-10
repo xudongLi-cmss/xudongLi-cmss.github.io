@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>林知远 · 个人主页</title>
+  <meta name="description" content="林知远，前端工程师。做界面、写工具，也写一点关于产品与设计的笔记。">
+  <meta name="author" content="林知远">
+  <meta name="theme-color" content="#2f5d50">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="林知远 · 个人主页">
+  <meta property="og:description" content="前端工程师。做界面、写工具，也写一点关于产品与设计的笔记。">
+  <meta property="og:locale" content="zh_CN">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">林<span>知远</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="./" aria-current="page">首页</a>
+        <a href="pages/work.html">作品</a>
+        <a href="pages/blog.html">文章</a>
+        <a href="pages/about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Frontend Engineer · 上海</p>
+        <h1>你好，我是林知远。<br>做界面，也写工具。</h1>
+        <p class="lead">
+          六年前端开发经验，日常在浏览器里跟布局、性能和一点点设计打交道。
+          喜欢把复杂的东西收进一个安静的界面里。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="pages/work.html">看看作品</a>
+          <a class="btn" href="assets/resume.txt" download>下载简历</a>
+          <a class="btn" href="mailto:hi@example.com">联系我</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>精选作品</h2>
+          <a href="pages/work.html">全部作品 →</a>
+        </div>
+
+        <a class="card card-hover" href="pages/work.html#inkstone">
+          <h3>砚台 Inkstone</h3>
+          <p>极简的纯文本笔记工具，本地优先、键盘驱动，所有数据都留在自己的硬盘上。</p>
+          <div class="card-meta">
+            <span class="tag">TypeScript</span>
+            <span class="tag">IndexedDB</span>
+            <span>2024</span>
+          </div>
+        </a>
+
+        <a class="card card-hover" href="pages/work.html#quiet-ui">
+          <h3>Quiet UI</h3>
+          <p>一套克制的中后台组件库，21 个组件，无运行时样式依赖，包体积 12 KB。</p>
+          <div class="card-meta">
+            <span class="tag">React</span>
+            <span class="tag">CSS</span>
+            <span>2023</span>
+          </div>
+        </a>
+
+        <a class="card card-hover" href="pages/work.html#latency">
+          <h3>Latency Lab</h3>
+          <p>一个用于对比 CDN 与边缘节点延迟的小工具，把整张世界地图画成了折线图。</p>
+          <div class="card-meta">
+            <span class="tag">Node.js</span>
+            <span class="tag">Canvas</span>
+            <span>2025</span>
+          </div>
+        </a>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>最近在写</h2>
+          <a href="pages/blog.html">全部文章 →</a>
+        </div>
+
+        <ul class="post-list">
+          <li>
+            <a href="posts/hello-world.html">
+              <span class="title">这个网站是怎么搭起来的</span>
+              <time datetime="2026-12-08">2026-12-08</time>
+            </a>
+          </li>
+          <li>
+            <a href="posts/static-site-guide.html">
+              <span class="title">为什么我更愿意写静态网站</span>
+              <time datetime="2026-11-21">2026-11-21</time>
+            </a>
+          </li>
+          <li>
+            <a href="posts/hello-world.html">
+              <span class="title">从零开始：一份不折腾的个人站清单</span>
+              <time datetime="2026-10-30">2026-10-30</time>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>关于这个站</h2>
+        </div>
+        <p class="muted small">
+          全站手写 HTML 与 CSS，零构建、零依赖，托管在任意静态服务器上都能跑。
+          配色和字体都收在 <code>assets/css/style.css</code> 顶部的变量里，改三个值就能换一身皮肤。
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> 林知远 · 保留所有权利</span>
+      <nav aria-label="页脚导航">
+        <a href="mailto:hi@example.com">邮箱</a>
+        <a href="https://github.com" rel="noopener">GitHub</a>
+        <a href="pages/about.html">关于</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

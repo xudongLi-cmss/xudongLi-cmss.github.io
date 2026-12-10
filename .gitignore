@@ -1,0 +1,17 @@
+# 操作系统
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 依赖与构建产物（本项目不需要，留给以后换框架时用）
+node_modules/
+dist/
+.cache/
+
+# 本地日志
+*.log

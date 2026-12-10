@@ -1,0 +1,19 @@
+# Cloudflare Pages 响应头配置。其他平台会忽略此文件。
+# 目标：安全默认值 + 静态资源的合理缓存。
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'self'; form-action 'self'
+
+# 文件名没有内容指纹，所以不要用 immutable/长缓存，否则改了 CSS 用户看不到
+/assets/css/*
+  Cache-Control: public, max-age=3600
+
+/assets/js/*
+  Cache-Control: public, max-age=3600
+
+/assets/favicon.svg
+  Cache-Control: public, max-age=604800
