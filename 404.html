@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>页面不存在 · Colate</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#2f5d50">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131411" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/assets/js/theme.js"></script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/">Cola<span>te</span></a>
@@ -19,10 +25,14 @@
         <a href="/pages/blog.html">文章</a>
         <a href="/pages/about.html">关于</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="切换到深色外观" data-theme-toggle>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <div class="wrap center-page">
       <div>
         <p class="code">404 / NOT FOUND</p>
@@ -45,5 +55,6 @@
       </nav>
     </div>
   </footer>
+  <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

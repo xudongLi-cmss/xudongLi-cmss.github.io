@@ -1,18 +1,26 @@
-# 个人网站 · 静态站骨架
+# Colate · 个人站
 
 零依赖、零构建的个人站点。手写 HTML + CSS，双击 `index.html` 就能看，
 也可以原样丢到任何静态托管上。
+
+线上地址：<https://xudongli-cmss.github.io/>
+
+设计基调是「纸墨编辑风」：暖纸底 + 墨色文字 + 衬线展示字（自托管 Newsreader）
++ 发丝分隔线 + 少量强调色。深浅两套主题、滚动显现、跨页转场、阅读进度条
+都是纯 CSS/原生 JS，没有框架、没有构建步骤。
 
 ## 目录结构
 
 ```
 mynetwork/
 ├── index.html              首页
-├── 404.html                错误页（Cloudflare Pages / GitHub Pages 会自动识别）
+├── 404.html                错误页（GitHub Pages / Cloudflare Pages 会自动识别）
 ├── _headers                Cloudflare Pages 的响应头配置（其他平台忽略）
 ├── assets/
 │   ├── css/style.css       全站样式（顶部 :root 变量换肤）
-│   ├── js/main.js          年份、导航高亮、外链处理
+│   ├── js/theme.js         首屏前决定浅色/深色，避免闪烁
+│   ├── js/main.js          年份、导航高亮、外链、主题切换、滚动显现、阅读进度
+│   ├── fonts/              自托管 Newsreader（OFL 授权，含许可文本）
 │   ├── favicon.svg         站标
 │   └── resume.txt          简历占位文件
 ├── pages/
@@ -43,12 +51,27 @@ npx serve .
 按顺序改这几处，10 分钟能成型：
 
 1. **文字**：`index.html` 的姓名、简介、`pages/about.html` 的自我介绍
-2. **联系方式**：全站搜 `hi@example.com` 和 `https://github.com`，替换成你的
-3. **配色**：`assets/css/style.css` 顶部 `:root` 里的 `--accent` / `--accent-soft` / `--wrap`，暗色模式在同文件的 `prefers-color-scheme: dark` 块里
+2. **联系方式**：全站搜 `18392085065@163.com` 和 `https://github.com/xudongLi-cmss`，替换成你的
+3. **配色**：`assets/css/style.css` 顶部 `:root` 里的 `--paper` / `--ink` / `--accent`，暗色模式在同文件的 `[data-theme="dark"]` 块里
 4. **站标**：`assets/favicon.svg`，改成你名字的首字母或图形
 5. **简历**：`assets/resume.txt` 换成你的（或放一个 PDF，改掉 `download` 链接的 `href`）
 6. **作品**：`pages/work.html`，每个项目一个 `.card`，标题上的 `id` 就是首页跳转用的锚点
 7. **标题与 SEO**：每页的 `<title>`、`<meta name="description">`、`og:` 标签
+
+## 设计说明
+
+- **主题**：默认跟随系统；点页头右上角的按钮可手动切换，选择存进 `localStorage`，
+  且由 `assets/js/theme.js` 在首屏绘制前写入 `data-theme`，不会闪一下白。
+- **字体**：标题用自托管的 Newsreader（变体字重 200–700，仅拉丁子集，132 KB，
+  OFL 授权见 `assets/fonts/OFL-Newsreader.txt`）；中文回落到系统宋体。
+  正文用系统无衬线，不额外下载。
+- **动效**：滚动显现（`IntersectionObserver`）、首页入场、页头细线、跨页
+  View Transitions（`@view-transition`）、文章阅读进度条。
+  全部尊重 `prefers-reduced-motion`，关掉动画时内容照常可见。
+- **换配色**：改 `:root` 里的 `--paper`（纸）、`--ink`（墨）、`--accent`（强调色）
+  三个值，暗色模式在 `[data-theme="dark"]` 里同步改一次即可。
+- **加新页面**：复制任一页面，记得把 `<head>` 里的 `theme.js`、字体 preload、
+  `#main` 锚点和主题切换按钮一起带上（目前没有模板引擎，导航仍是手写的）。
 
 ## 加一篇新文章
 
@@ -88,6 +111,6 @@ npx serve .
 - 没有统计脚本（Cloudflare 后台自带访问统计，不用往页面里塞 JS）
 - 没有 RSS（文章多了再手写静态 XML）
 - 没有评论（想讨论直接邮件）
-- 没有第三方字体请求（用系统字体，零网络往返）
+- 没有第三方字体请求（Newsreader 自托管，正文用系统字体；除本站外不发起任何网络请求）
 
 这些都是可逆的决定。内容长起来之后按需再加。
