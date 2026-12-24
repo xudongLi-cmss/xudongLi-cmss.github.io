@@ -73,6 +73,17 @@
 
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
+
+    /* 让浏览器地址栏/状态栏的颜色跟着手动切换走 */
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) {
+      metas[i].parentNode.removeChild(metas[i]);
+    }
+    var meta = document.createElement("meta");
+    meta.name = "theme-color";
+    meta.content = theme === "dark" ? "#131411" : "#f7f3ec";
+    document.head.appendChild(meta);
+
     if (toggle) {
       toggle.setAttribute(
         "aria-label",

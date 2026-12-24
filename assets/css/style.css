@@ -29,7 +29,7 @@
   --surface: rgba(255, 255, 255, 0.45);
   --ink: #1b1814;
   --ink-soft: #47413a;
-  --muted: #7d766a;
+  --muted: #6b6458;
   --line: rgba(27, 24, 20, 0.13);
   --line-strong: rgba(27, 24, 20, 0.26);
 
@@ -654,7 +654,8 @@ a.card:hover,
   color: var(--ink);
 }
 
-.card h3 {
+.card h3,
+.card h2 {
   margin: 0;
   font-size: 1.2rem;
   display: flex;

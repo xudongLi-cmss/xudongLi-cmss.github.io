@@ -15,13 +15,18 @@
 mynetwork/
 ├── index.html              首页
 ├── 404.html                错误页（GitHub Pages / Cloudflare Pages 会自动识别）
-├── _headers                Cloudflare Pages 的响应头配置（其他平台忽略）
+├── robots.txt              爬虫规则 + sitemap 地址
+├── sitemap.xml             站点地图（加新页面时记得补一条）
+├── favicon.ico             16/32/48/64 多尺寸图标（旧浏览器兜底）
+├── _headers                Cloudflare Pages 的响应头配置（GitHub Pages 会忽略）
 ├── assets/
 │   ├── css/style.css       全站样式（顶部 :root 变量换肤）
 │   ├── js/theme.js         首屏前决定浅色/深色，避免闪烁
 │   ├── js/main.js          年份、导航高亮、外链、主题切换、滚动显现、阅读进度
 │   ├── fonts/              自托管 Newsreader（OFL 授权，含许可文本）
-│   ├── favicon.svg         站标
+│   ├── favicon.svg         站标（C 字标）
+│   ├── apple-touch-icon.png  iOS 主屏图标（180×180）
+│   ├── og-cover.jpg        分享卡片图（1200×630）
 │   └── resume.txt          简历占位文件
 ├── pages/
 │   ├── work.html           作品
@@ -72,6 +77,16 @@ npx serve .
   三个值，暗色模式在 `[data-theme="dark"]` 里同步改一次即可。
 - **加新页面**：复制任一页面，记得把 `<head>` 里的 `theme.js`、字体 preload、
   `#main` 锚点和主题切换按钮一起带上（目前没有模板引擎，导航仍是手写的）。
+
+## SEO 与分享
+
+- 每个内容页都带 `canonical`、`og:*`、`twitter:card` 和一段 JSON-LD
+  （首页是 `Person` + `WebSite`，文章是 `BlogPosting`，其余是 `WebPage`）。
+- 分享图是 `assets/og-cover.jpg`（1200×630）；改标题文案后如需重新生成，
+  可用一个 1200×630 的 HTML 页面加无头 Chrome 截图。
+- `robots.txt` 指向 `sitemap.xml`。**加新页面时记得在 sitemap 里补一条**。
+- 图标：`favicon.svg` 为主，`favicon.ico` 兜底旧浏览器，`apple-touch-icon.png` 给
+  iOS 加到主屏用。
 
 ## 加一篇新文章
 
